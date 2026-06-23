@@ -1,0 +1,15 @@
+# Ficheiros compilados
+*.class
+out/
+bin/
+
+# Pasta de dados gerada automaticamente
+dados/
+
+DOCUMENTACAO_COMPLETA.md
+# VS Code
+.vscode/settings.json
+
+# Sistema operativo
+Thumbs.db
+.DS_Store

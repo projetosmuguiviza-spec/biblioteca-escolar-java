@@ -1,0 +1,50 @@
+package model;
+
+public class Livro {
+    private final String isbn;
+    private String titulo;
+    private String autor;
+    private String categoria;
+    private int anoPublicacao;
+    private boolean disponivel;
+
+    public Livro(String isbn, String titulo, String autor,
+                 String categoria, int anoPublicacao) {
+        this.isbn = isbn;
+        this.titulo = titulo;
+        this.autor = autor;
+        this.categoria = categoria;
+        this.anoPublicacao = anoPublicacao;
+        this.disponivel = true;
+    }
+
+    public String paraTexto() {
+        return isbn + "|" + titulo + "|" + autor + "|"
+                + categoria + "|" + anoPublicacao + "|" + disponivel;
+    }
+
+    public static Livro deTexto(String linha) {
+        String[] p = linha.split("\\|", -1);
+        if (p.length < 6) return null;
+        Livro livro = new Livro(p[0], p[1], p[2], p[3], Integer.parseInt(p[4]));
+        livro.setDisponivel(Boolean.parseBoolean(p[5]));
+        return livro;
+    }
+
+    public String getIsbn() { return isbn; }
+    public String getTitulo() { return titulo; }
+    public void setTitulo(String titulo) { this.titulo = titulo; }
+    public String getAutor() { return autor; }
+    public void setAutor(String autor) { this.autor = autor; }
+    public String getCategoria() { return categoria; }
+    public void setCategoria(String categoria) { this.categoria = categoria; }
+    public int getAnoPublicacao() { return anoPublicacao; }
+    public void setAnoPublicacao(int anoPublicacao) { this.anoPublicacao = anoPublicacao; }
+    public boolean isDisponivel() { return disponivel; }
+    public void setDisponivel(boolean disponivel) { this.disponivel = disponivel; }
+
+    @Override
+    public String toString() {
+        return titulo + " - " + autor + (disponivel ? " Sim" : " Nao");
+    }
+}
